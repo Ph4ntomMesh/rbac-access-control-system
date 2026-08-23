@@ -14,6 +14,13 @@ from app.main import app
 from app.models import Permission, Role, User
 from app.auth.security import hash_password
 
+TEST_EMPLOYEE_PASSWORD = "Employee123!"
+TEST_ADMIN_PASSWORD = "Admin123!"
+TEST_TARGET_PASSWORD = "Target123!"
+
+
+
+
 
 TEST_DATABASE_URL = "sqlite:///./test_rbac.db"
 
@@ -88,7 +95,7 @@ def setup_rbac(db):
     employee = User(
         username="employee",
         email="employee@example.com",
-        password_hash=hash_password("Employee123!"),
+        password_hash=hash_password(TEST_EMPLOYEE_PASSWORD),
         roles=[employee_role],
         is_active=True,
     )
@@ -96,7 +103,7 @@ def setup_rbac(db):
     admin = User(
         username="admin",
         email="admin@example.com",
-        password_hash=hash_password("Admin123!"),
+        password_hash=hash_password(TEST_ADMIN_PASSWORD),
         roles=[admin_role],
         is_active=True,
     )
@@ -104,7 +111,7 @@ def setup_rbac(db):
     target = User(
         username="target",
         email="target@example.com",
-        password_hash=hash_password("Target123!"),
+        password_hash=hash_password(TEST_TARGET_PASSWORD),
         is_active=True,
     )
 

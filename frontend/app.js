@@ -3,11 +3,208 @@ const API = "http://127.0.0.1:8000";
 let token = sessionStorage.getItem("rbac_token");
 let currentUser = null;
 
+    updateNavigationVisibility();
+
 
 
 /* ---------------------------
    SIDEBAR NAVIGATION
 ---------------------------- */
+
+function updateCreateUserButton() {
+    const button =
+        document.getElementById("create-user-btn");
+
+    if (!button || !currentUser) {
+        return;
+    }
+
+    button.style.display =
+        currentUser.roles.includes("Admin")
+            ? "inline-block"
+            : "none";
+}
+
+
+function openCreateUserModal() {
+    if (
+        !currentUser ||
+        !currentUser.roles.includes("Admin")
+    ) {
+        alert("ACCESS DENIED — INSUFFICIENT PERMISSIONS");
+        return;
+    }
+
+    const modal =
+        document.getElementById("create-user-modal");
+
+    const message =
+        document.getElementById("create-user-message");
+
+    modal.style.display = "block";
+    message.style.display = "none";
+
+    document.getElementById(
+        "create-user-form"
+    ).reset();
+
+    const adminOption =
+        document.getElementById("admin-role-option");
+
+    adminOption.style.display =
+        currentUser.roles.includes("Admin")
+            ? "block"
+            : "none";
+}
+
+
+function closeCreateUserModal() {
+    document.getElementById(
+        "create-user-modal"
+    ).style.display = "none";
+}
+
+
+async function createUser(event) {
+    event.preventDefault();
+
+    if (
+        !currentUser ||
+        !currentUser.roles.includes("Admin")
+    ) {
+        alert("ACCESS DENIED — INSUFFICIENT PERMISSIONS");
+        return;
+    }
+
+    const username =
+        document.getElementById(
+            "create-username"
+        ).value.trim();
+
+    const email =
+        document.getElementById(
+            "create-email"
+        ).value.trim();
+
+    const password =
+        document.getElementById(
+            "create-password"
+        ).value;
+
+    const role =
+        document.getElementById(
+            "create-role"
+        ).value;
+
+    const message =
+        document.getElementById(
+            "create-user-message"
+        );
+
+    message.style.display = "block";
+    message.textContent =
+        "CREATING USER...";
+
+    const response =
+        await apiRequest(
+            "/users",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username,
+                    email,
+                    password,
+                    role
+                })
+            }
+        );
+
+    if (response.ok) {
+        addTelemetry(
+            "ALLOW",
+            `user created → ${username}`
+        );
+
+        alert(
+            "ACCESS GRANTED — USER CREATED"
+        );
+
+        closeCreateUserModal();
+        await loadUsers();
+
+        return;
+    }
+
+    let errorMessage =
+        `CREATE FAILED (${response.status})`;
+
+    try {
+        const data =
+            await response.json();
+
+        if (data.detail) {
+            errorMessage =
+                data.detail;
+        }
+    } catch (error) {
+        // Keep generic error message.
+    }
+
+    addTelemetry(
+        "DENY",
+        `user creation failed → ${errorMessage}`
+    );
+
+    message.textContent =
+        errorMessage;
+}
+
+
+function updateNavigationVisibility() {
+    if (!currentUser) {
+        return;
+    }
+
+    const isAdmin =
+        currentUser.roles.includes("Admin");
+
+    const isAuditor =
+        currentUser.roles.includes("Auditor");
+
+    const rolesNav =
+        document.querySelector(
+            '.nav-item[data-section="roles"]'
+        );
+
+    const permissionsNav =
+        document.querySelector(
+            '.nav-item[data-section="permissions"]'
+        );
+
+    const auditNav =
+        document.querySelector(
+            '.nav-item[data-section="audit"]'
+        );
+
+    if (rolesNav) {
+        rolesNav.style.display =
+            isAdmin ? "" : "none";
+    }
+
+    if (permissionsNav) {
+        permissionsNav.style.display =
+            isAdmin ? "" : "none";
+    }
+
+    if (auditNav) {
+        auditNav.style.display =
+            isAdmin || isAuditor ? "" : "none";
+    }
+}
+
 
 document.querySelectorAll(".nav-item").forEach(item => {
     item.addEventListener("click", async () => {
@@ -716,7 +913,7 @@ async function loadCurrentUser() {
 
     currentUser =
         await response.json();
-
+            updateCreateUserButton();
     document.getElementById(
         "username"
     );
@@ -784,6 +981,17 @@ async function loadUsers() {
         "user-count"
     ).textContent =
         users.length;
+
+    const activeUserCount =
+        users.filter(user => user.is_active).length;
+
+    const activeCountElement =
+        document.getElementById("active-user-count");
+
+    if (activeCountElement) {
+        activeCountElement.textContent =
+            activeUserCount;
+    }
 
 
     let html = `

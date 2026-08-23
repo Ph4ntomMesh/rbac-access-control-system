@@ -28,3 +28,8 @@ class UserResponse(BaseModel):
     model_config = {
         "from_attributes": True,
     }
+class AdminUserCreate(BaseModel):
+    username: str = Field(min_length=3, max_length=50)
+    email: EmailStr
+    password: str = Field(min_length=8, max_length=72)
+    role: str = Field(min_length=1, max_length=50)
