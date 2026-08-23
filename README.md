@@ -1,85 +1,84 @@
+# 🟢 RBAC Access Control System
 
+<p align="center">
+  <strong>Secure Authentication • Role-Based Authorization • Permission Management • Audit Logging</strong>
+</p>
 
-# RBAC Access Control System
+<p align="center">
+  A full-stack cybersecurity project built with FastAPI and a dark green security-dashboard interface.
+</p>
 
-A security-focused Role-Based Access Control (RBAC) system built with FastAPI, SQLAlchemy, JWT authentication, and a custom cyber-security themed frontend.
+<p align="center">
 
-The project was built to demonstrate practical authentication, authorization, permission enforcement, audit logging, and security testing against common web application risks.
+![Python](https://img.shields.io/badge/Python-3.x-00ff88?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-API-00ff88?style=for-the-badge&logo=fastapi&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-ORM-00ff88?style=for-the-badge)
+![JWT](https://img.shields.io/badge/JWT-Authentication-00ff88?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![bcrypt](https://img.shields.io/badge/bcrypt-Password_Hashing-00ff88?style=for-the-badge)
+![Pytest](https://img.shields.io/badge/Pytest-6_Passed-00ff88?style=for-the-badge)
 
----
-
-## Features
-
-- JWT-based authentication
-- Secure password hashing
-- User registration and login
-- Role-Based Access Control (RBAC)
-- Many-to-many user/role relationships
-- Many-to-many role/permission relationships
-- Permission-based API authorization
-- Object-level user access testing
-- User management
-- Audit logging
-- Protected audit log access
-- Role and permission management views
-- Cyber-security themed frontend
-- Automated RBAC tests
-- Security testing based on OWASP Top 10 categories
+</p>
 
 ---
 
-## Tech Stack
+## ⚡ Overview
 
-### Backend
-- Python
-- FastAPI
-- SQLAlchemy
-- Pydantic
-- JWT
-- SQLite
+**RBAC Access Control System** is a security-focused web application designed to demonstrate practical authentication, authorization, role-based access control, permission enforcement, and audit logging.
 
-### Frontend
-- HTML
-- CSS
-- JavaScript
-- Canvas-based cyber visual effects
-
-### Testing & Security
-- Pytest
-- curl
-- JWT tampering tests
-- Authorization testing
-- IDOR/BOLA testing
-- Injection testing
-- Security configuration testing
-- Dependency auditing
+The project separates authentication from authorization and keeps the backend as the actual security boundary.
 
 ---
 
-## Architecture
+# 👨‍💻 Author
+
+## Prathamesh Dhawale
+
+**Cybersecurity • VAPT • SOC**
+
+GitHub:
+
+https://github.com/Ph4ntomMesh
+
+---
+
+<p align="center">
+
+🟢 **AUTHENTICATE → AUTHORIZE → AUDIT** 🟢
+
+<strong>ACCESS CONTROLLED</strong>
+
+</p>
+
 
 ```text
-                    ┌─────────────────────┐
-                    │      Frontend       │
-                    │ HTML / CSS / JS     │
-                    └──────────┬──────────┘
-                               │
-                               │ HTTP + JWT
-                               ▼
-                    ┌─────────────────────┐
-                    │      FastAPI        │
-                    │      API Layer      │
-                    └──────────┬──────────┘
-                               │
-              ┌────────────────┼────────────────┐
-              │                │                │
-              ▼                ▼                ▼
-        Authentication       RBAC          Audit Logs
-              │                │                │
-              │                │                │
-              └────────────────┼────────────────┘
-                               ▼
-                    ┌─────────────────────┐
-                    │     SQLAlchemy      │
-                    │       SQLite        │
-                    └─────────────────────┘
+                         ┌──────────────────┐
+                         │       USER       │
+                         └────────┬─────────┘
+                                  │
+                                  ▼
+                         ┌──────────────────┐
+                         │ AUTHENTICATION   │
+                         │   JWT / bcrypt   │
+                         └────────┬─────────┘
+                                  │
+                                  ▼
+                         ┌──────────────────┐
+                         │      ROLE        │
+                         │ Admin / Manager  │
+                         │ Employee/Auditor │
+                         └────────┬─────────┘
+                                  │
+                                  ▼
+                         ┌──────────────────┐
+                         │   PERMISSIONS    │
+                         └────────┬─────────┘
+                                  │
+                                  ▼
+                         ┌──────────────────┐
+                         │ PROTECTED API    │
+                         └────────┬─────────┘
+                                  │
+                                  ▼
+                         ┌──────────────────┐
+                         │   AUDIT LOGGING  │
+                         └──────────────────┘
