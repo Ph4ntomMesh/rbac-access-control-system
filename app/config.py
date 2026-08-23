@@ -1,13 +1,24 @@
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     app_name: str = "RBAC Access Control System"
     app_version: str = "0.1.0"
-    debug: bool = True
+
+    debug: bool = False
+
     database_url: str = "sqlite:///./rbac.db"
-    secret_key: str = "CHANGE_THIS_IN_ENV"
-    access_token_expire_minutes: int = 30
+
+    secret_key: str = Field(
+        min_length=32,
+    )
+
+    access_token_expire_minutes: int = Field(
+        default=30,
+        ge=5,
+        le=120,
+    )
 
     model_config = SettingsConfigDict(
         env_file=".env",

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RBAC Access Control System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Lightweight 3D engine -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+<div class="scanlines"></div>
+
+
+<!-- =========================
+     LOGIN
+========================= -->
+
+<section id="login-screen">
+
+    <div class="login-layout">
+
+        <div class="login-visual">
+
+            <div class="login-visual-copy">
+
+                <div class="brand-mark">
+                    ◈
+                </div>
+
+                <h2>
+                    Simple access.<br>
+                    <span>Protected by design.</span>
+                </h2>
+
+                <p>
+                    A secure workspace for managing
+                    users and access.
+                </p>
+
+            </div>
+
+            <div class="login-3d">
+                <canvas id="login-canvas"></canvas>
+            </div>
+
+        </div>
+
+
+        <div class="login-card">
+
+            <div class="brand">
+
+                <div class="shield">
+                    ◈
+                </div>
+
+                <div>
+                    <h1>RBAC</h1>
+                    <span>ACCESS CONTROL</span>
+                </div>
+
+            </div>
+
+
+            <div class="login-heading">
+
+                <h2>
+                    Welcome back
+                </h2>
+
+                <p>
+                    Sign in to continue.
+                </p>
+
+            </div>
+
+
+            <form id="login-form">
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                >
+                    <span>Sign in</span>
+                    <span>→</span>
+                </button>
+
+            </form>
+
+
+            <div id="login-error"></div>
+
+
+            <div class="login-footer">
+                Secure access
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     DASHBOARD
+========================= -->
+
+<section id="dashboard" class="hidden">
+
+    <aside>
+
+        <div class="side-brand">
+
+            <div class="shield">
+                ◈
+            </div>
+
+            <div>
+                <strong>RBAC</strong>
+                <small>SECURITY CORE</small>
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <button class="nav-item active" data-section="dashboard">
+                <span>◈</span>
+                Dashboard
+            </button>
+
+            <button class="nav-item" data-section="users">
+                <span>◎</span>
+                Users
+            </button>
+
+            <button class="nav-item" data-section="roles">
+                <span>⬡</span>
+                Roles
+            </button>
+
+            <button class="nav-item" data-section="permissions">
+                <span>⌁</span>
+                Permissions
+            </button>
+
+            <button class="nav-item" data-section="audit">
+                <span>▣</span>
+                Audit Logs
+            </button>
+
+        </nav>
+
+
+        <div class="side-status">
+
+            <div class="status-header">
+                SYSTEM STATUS
+                <span class="online-dot"></span>
+            </div>
+
+            <div class="status-row">
+                API
+                <strong>ONLINE</strong>
+            </div>
+
+            <div class="status-row">
+                DATABASE
+                <strong>CONNECTED</strong>
+            </div>
+
+            <div class="status-row">
+                AUTHENTICATION
+                <strong>ACTIVE</strong>
+            </div>
+
+        </div>
+
+
+        <button
+            id="logout-btn"
+            class="logout-btn"
+        >
+            ⏻ SIGN OUT
+        </button>
+
+    </aside>
+
+
+    <main>
+
+        <header>
+
+            <div>
+
+                <div class="breadcrumb">
+                    SECURITY / DASHBOARD
+                </div>
+
+                <h2>
+                    Access Control Dashboard
+                </h2>
+
+            </div>
+
+
+            <div class="operator">
+
+                <div class="operator-avatar">
+                    ◉
+                </div>
+
+                <div>
+
+                    <strong id="header-user">
+                        User
+                    </strong>
+
+                    <small id="header-email">
+                        Authenticated
+                    </small>
+
+                </div>
+
+                <span class="status-badge">
+                    SECURE
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <div class="dashboard-content">
+
+
+            <!-- METRICS -->
+
+            <div class="metrics">
+
+                <div class="metric-card">
+
+                    <span class="metric-icon">
+                        ◎
+                    </span>
+
+                    <div>
+
+                        <small>
+                            ACTIVE USERS
+                        </small>
+
+                        <strong id="user-count">
+                            --
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="metric-card">
+
+                    <span class="metric-icon">
+                        ⬡
+                    </span>
+
+                    <div>
+
+                        <small>
+                            ACCESS CONTROL
+                        </small>
+
+                        <strong class="green">
+                            ACTIVE
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="metric-card">
+
+                    <span class="metric-icon">
+                        ◈
+                    </span>
+
+                    <div>
+
+                        <small>
+                            AUTHENTICATION
+                        </small>
+
+                        <strong class="green">
+                            SECURE
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="metric-card">
+
+                    <span class="metric-icon red-icon">
+                        ⚠
+                    </span>
+
+                    <div>
+
+                        <small>
+                            SECURITY STATUS
+                        </small>
+
+                        <strong class="green">
+                            PROTECTED
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MAIN HERO -->
+
+            <div class="hero-grid">
+
+
+                <div class="panel welcome-panel">
+
+                    <div class="panel-label">
+                        ACCOUNT OVERVIEW
+                    </div>
+
+                    <h1>
+                        Welcome,
+                        <span id="welcome-user">
+                            user
+                        </span>
+                    </h1>
+
+                    <p>
+                        Your account is protected by
+                        role-based access controls.
+                        Every protected action is checked
+                        against your assigned permissions.
+                    </p>
+
+
+                    <div class="identity-grid">
+
+                        <div>
+
+                            <small>
+                                USER ID
+                            </small>
+
+                            <strong id="profile-id">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <small>
+                                EMAIL
+                            </small>
+
+                            <strong id="profile-email">
+                                --
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <small>
+                                ACCOUNT
+                            </small>
+
+                            <strong class="green">
+                                ACTIVE
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- 3D SECURITY CORE -->
+
+                <div class="panel core-panel">
+
+                    <div class="panel-label">
+                        SECURITY OVERVIEW
+                    </div>
+
+                    <canvas id="core-canvas"></canvas>
+
+                    <div class="core-overlay">
+
+                        <div class="core-shield">
+                            ◈
+                        </div>
+
+                        <strong>
+                            ACCESS CONTROL
+                        </strong>
+
+                        <span>
+                            PROTECTED
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- USERS -->
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <div class="panel-label">
+                            USER MANAGEMENT
+                        </div>
+
+                        <h3>
+                            Users & access
+                        </h3>
+
+                    </div>
+
+
+                    <button
+                        id="refresh-users"
+                        class="ghost-btn"
+                    >
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+
+                <div id="users-container">
+
+                    <div class="loading">
+                        Loading users...
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- LOWER PANELS -->
+
+            <div class="bottom-grid">
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <div class="panel-label">
+                                ACCESS POLICY
+                            </div>
+
+                            <h3>
+                                How access is granted
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="permission-map">
+
+                        <div class="permission-node">
+
+                            <span>
+                                01
+                            </span>
+
+                            <strong>
+                                USER
+                            </strong>
+
+                        </div>
+
+
+                        <div class="connector">
+                            →
+                        </div>
+
+
+                        <div class="permission-node">
+
+                            <span>
+                                02
+                            </span>
+
+                            <strong>
+                                ROLE
+                            </strong>
+
+                        </div>
+
+
+                        <div class="connector">
+                            →
+                        </div>
+
+
+                        <div class="permission-node">
+
+                            <span>
+                                03
+                            </span>
+
+                            <strong>
+                                PERMISSION
+                            </strong>
+
+                        </div>
+
+
+                        <div class="connector">
+                            →
+                        </div>
+
+
+                        <div class="permission-node protected">
+
+                            <span>
+                                04
+                            </span>
+
+                            <strong>
+                                RESOURCE
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ACTIVITY -->
+
+                <div class="panel terminal-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <div class="panel-label">
+                                ACTIVITY
+                            </div>
+
+                            <h3>
+                                Recent security events
+                            </h3>
+
+                        </div>
+
+                        <span class="live">
+                            ● LIVE
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="terminal-feed"
+                        id="terminal-feed"
+                    >
+
+                        <p>
+                            <span class="time">
+                                —
+                            </span>
+
+                            <span class="green">
+                                SYSTEM
+                            </span>
+
+                            Waiting for activity...
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <footer>
+
+                RBAC ACCESS CONTROL SYSTEM
+
+                <span>•</span>
+
+                SECURE AUTHENTICATION
+
+                <span>•</span>
+
+                ROLE-BASED ACCESS
+
+                <span>•</span>
+
+                SECURITY AUDITING
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
