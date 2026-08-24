@@ -704,20 +704,20 @@ This project is intended for educational, development, and authorized security-t
 
 Only test the application and its APIs in environments you own or have explicit authorization to assess.
 
-Do not use the project to access systems, accounts, networks, or data without permission.
+Do not use the project to access systems, accounts, networks, or data without permission
 
-👨‍💻 Author
-Prathamesh Dhawale
+--- 
 
-Cybersecurity • VAPT • SOC
+# 👨‍💻 Author
 
-GitHub:
+## Prathamesh Dhawale
 
-https://github.com/Ph4ntomMesh/Role-Based-Access-Control-System
+**Cybersecurity • VAPT • SOC**
 
-<div align="center">
-🟢 AUTHENTICATE → AUTHORIZE → AUDIT 🟢
+🔗 [GitHub — Ph4ntomMesh](https://github.com/Ph4ntomMesh/Role-Based-Access-Control-System)
 
-ACCESS CONTROLLED
+---
 
-</div> ``
+### 🟢 AUTHENTICATE → AUTHORIZE → AUDIT 🟢
+
+**ACCESS CONTROLLED**
